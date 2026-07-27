@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio | Code Inspector Platform</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Razorpay Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        /* ==========================================================================
+           1. CSS Custom Properties & Design System
+           ========================================================================== */
+        :root {
+            --bg-canvas: #050816;
+            --bg-card: rgba(11, 18, 32, 0.7);
+            --bg-card-hover: rgba(255, 255, 255, 0.05);
+            --primary: #4F46E5;
+            --secondary: #06B6D4;
+            --accent: #8B5CF6;
+            --text-primary: #FFFFFF;
+            --text-secondary: #94A3B8;
+            --success: #22C55E;
+            --error: #EF4444;
+            --gold: #F59E0B;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-canvas: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-card-hover: rgba(0, 0, 0, 0.03);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        /* ==========================================================================
+           2. Core Reset & Typography
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, .brand-logo {
+            font-family: var(--font-heading);
+        }
+
+        code, pre {
+            font-family: var(--font-code);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 7rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3.5rem;
+            font-size: 1rem;
+        }
+
+        /* ==========================================================================
+           3. UI Components & Glassmorphism
+           ========================================================================== */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(79, 70, 229, 0.3);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(79, 70, 229, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-razorpay {
+            background: linear-gradient(135deg, #0C2340, #0284C7);
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(2, 132, 199, 0.3);
+            width: 100%;
+        }
+
+        .btn-razorpay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(2, 132, 199, 0.5);
+        }
+
+        .premium-badge {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.1));
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: var(--gold);
+            padding: 0.35rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        /* Ambient Cursor Glow */
+        #cursor-glow {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, rgba(6, 182, 212, 0.05) 50%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: transform 0.05s ease-out;
+        }
+
+        /* ==========================================================================
+           4. Navigation Bar
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.25rem 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.75rem 0;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        /* ==========================================================================
+           5. Hero Section
+           ========================================================================== */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 6rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 2rem;
+            background: rgba(79, 70, 229, 0.1);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tag .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--success);
+            box-shadow: 0 0 10px var(--success);
+        }
+
+        .hero-title {
+            font-size: 3.75rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            min-height: 2.2rem;
+            font-family: var(--font-code);
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 580px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-card {
+            position: relative;
+            width: 320px;
+            height: 380px;
+            border-radius: 2rem;
+            padding: 10px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.4), rgba(6, 182, 212, 0.2));
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(79, 70, 229, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            display: block;
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+        }
+
+        /* ==========================================================================
+           6. Skills & Projects
+           ========================================================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card { padding: 1.75rem; }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            border-radius: 4px;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-thumbnail {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(6, 182, 212, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .project-details {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        /* ==========================================================================
+           7. Services Section
+           ========================================================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .service-card {
+            padding: 2.25rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.15);
+        }
+
+        .service-card.featured {
+            border: 1px solid var(--primary);
+            background: linear-gradient(180deg, rgba(79, 70, 229, 0.15), var(--bg-card));
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.25);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: -12px;
+            right: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+        }
+
+        .service-features li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .service-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .price-wrapper {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .service-price {
+            font-size: 1.35rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            color: var(--text-primary);
+        }
+
+        .service-price span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .no-login-tag {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            display: block;
+            text-align: center;
+            margin-top: 0.4rem;
+        }
+
+        /* ==========================================================================
+           8. Form & Modal Elements
+           ========================================================================== */
+        .contact-card {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: var(--text-secondary);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.2);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 22, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-body {
+            width: 100%;
+            max-width: 500px;
+            padding: 2.25rem;
+            position: relative;
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2.5rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           9. Premium Dashboard Specific UI & Code Inspector Boxes
+           ========================================================================== */
+        #premium-dashboard {
+            display: none;
+            padding-top: 7rem;
+            min-height: 100vh;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .dash-card {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+        }
+
+        .dash-card h3 {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .split-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .input-box-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .output-box-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .output-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .output-content {
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        /* Specialized Full Code Viewer Container */
+        .code-inspector-card {
+            grid-column: 1 / -1;
+            background: #020617;
+            border: 1px solid rgba(79, 70, 229, 0.4);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .code-display-box {
+            background: #090d16;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            max-height: 500px;
+            overflow-y: auto;
+            color: #38bdf8;
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .btn-custom-h2 {
+            color: #800000;
+            border: 2px solid #FFD700;
+            background-color: #FFFFFF;
+            padding: 10px;
+            border-radius: 20px;
+            width: 100%;
+            transition: 0.4s ease;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-custom-h2:hover {
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-title { font-size: 2.75rem; }
+            .nav-links { display: none; }
+            .dash-grid { grid-template-columns: 1fr; }
+            .split-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-glow"></div>
+
+    <!-- Navigation Bar -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#home" class="brand-logo">&lt;Nexus /&gt;</a>
+            
+            <ul class="nav-links" id="main-nav">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div id="auth-status-container">
+                    <button class="btn btn-secondary btn-sm" onclick="openLoginModal()">Premium Login</button>
+                </div>
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Public View Container -->
+    <div id="public-view">
+        <main>
+            <!-- Hero Section -->
+            <section id="home">
+                <div class="container">
+                    <div class="hero-grid">
+                        <div class="hero-content">
+                            <div class="hero-tag">
+                                <span class="dot"></span>
+                                <span>Available for modern projects</span>
+                            </div>
+                            <h1 class="hero-title">Creative Full-Stack Developer</h1>
+                            <div class="hero-subtitle" id="typewriter"></div>
+                            <p class="hero-description">
+                                Engineering high-impact, performant web applications with cutting-edge front-end animations and scalable back-end architectures.
+                            </p>
+                            <div class="hero-buttons">
+                                <a href="#services" class="btn btn-primary">Get Started</a>
+                                <a href="#projects" class="btn btn-secondary">View Work</a>
+                            </div>
+                        </div>
+
+                        <div class="hero-visual">
+                            <div class="profile-card">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Profile" class="profile-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="section reveal">
+                <div class="container">
+                    <h2 class="section-title">Technical Proficiency</h2>
+                    <p class="section-subtitle">Modern technology stack engineered for scalable production environments.</p>
+
+                    <div class="skills-grid">
+                        <div class="glass-panel skill-card">
+                            <div class="skill-header"><span>React / Next.js</span><span>95%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" data-progress="95%"></div></div>
+                        </div>
+                        <div class="glass-panel skill-card">
+                            <div class="skill-header"><span>TypeScript / JavaScript</span><span>90%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" data-progress="90%"></div></div>
+                        </div>
+                        <div class="glass-panel skill-card">
+                            <div class="skill-header"><span>Node.js / Express</span><span>85%</span></div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" data-progress="85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="section reveal">
+                <div class="container">
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-subtitle">Explore recent full-stack applications and interactive design prototypes.</p>
+
+                    <div class="projects-grid">
+                        <div class="glass-panel project-card">
+                            <div class="project-thumbnail">AI Cloud Suite</div>
+                            <div class="project-details">
+                                <h3 style="margin-bottom: 0.5rem;">Nexus AI Dashboard</h3>
+                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Real-time analytical engine delivering artificial intelligence performance insights.</p>
+                                <a href="#" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">Preview Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services" class="section reveal">
+                <div class="container">
+                    <h2 class="section-title">Instant Services</h2>
+                    <p class="section-subtitle">Order services directly. Guest checkout and Premium express checkout available.</p>
+
+                    <div class="services-grid">
+                        <div class="glass-panel service-card">
+                            <div class="service-icon">🌐</div>
+                            <h3 class="service-title">Landing Pages</h3>
+                            <p class="service-desc">High-converting, interactive web experiences engineered with fluid micro-animations.</p>
+                            <ul class="service-features">
+                                <li>Responsive UI across all screens</li>
+                                <li>60fps micro-interactions</li>
+                                <li>SEO & performance optimization</li>
+                            </ul>
+                            <div class="service-footer">
+                                <div class="price-wrapper">
+                                    <div class="service-price">₹25,000 <span>/ fixed</span></div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-razorpay" onclick="openGuestCheckout('Landing Pages', 25000)">Buy Now ⚡</button>
+                                    <span class="no-login-tag">🚀 Instant Order Confirmation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel service-card featured">
+                            <div class="service-badge">Most Popular</div>
+                            <div class="service-icon">⚡</div>
+                            <h3 class="service-title">Full-Stack Web App</h3>
+                            <p class="service-desc">End-to-end cloud applications with secure database management, auth, and APIs.</p>
+                            <ul class="service-features">
+                                <li>Next.js + Node.js backend</li>
+                                <li>Database & API setup</li>
+                                <li>User Auth & Payment Gateway</li>
+                            </ul>
+                            <div class="service-footer">
+                                <div class="price-wrapper">
+                                    <div class="service-price">₹75,000 <span>/ project</span></div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-razorpay" onclick="openGuestCheckout('Full-Stack Web App', 75000)">Buy Now ⚡</button>
+                                    <span class="no-login-tag">🚀 Instant Order Confirmation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel service-card">
+                            <div class="service-icon">🖥️</div>
+                            <h3 class="service-title">Cloud Instance Infrastructure</h3>
+                            <p class="service-desc">High-performance Virtual Private Server instance configuration, containerization, and deployment setup.</p>
+                            <ul class="service-features">
+                                <li>AWS/GCP/DigitalOcean Instance setup</li>
+                                <li>Docker & Nginx Reverse Proxy setup</li>
+                                <li>Automated SSL & CI/CD Pipelines</li>
+                            </ul>
+                            <div class="service-footer">
+                                <div class="price-wrapper">
+                                    <div class="service-price">₹40,000 <span>/ instance</span></div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-razorpay" onclick="openGuestCheckout('Cloud Instance Infrastructure', 40000)">Buy Now ⚡</button>
+                                    <span class="no-login-tag">🚀 Instant Order Confirmation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="section reveal">
+                <div class="container">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">Have custom requirements? Send a message directly.</p>
+
+                    <div class="glass-panel contact-card">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-input" required placeholder="Your Name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" required placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-textarea" rows="4" required placeholder="Describe project goals..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+                            <p id="form-msg" style="text-align: center; color: var(--success); font-size: 0.85rem; margin-top: 1rem; display: none;">Message submitted successfully!</p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Exclusive Premium Dashboard -->
+    <div id="premium-dashboard">
+        <div class="container">
+            <h2 class="section-title">⭐ Premium User Workspace</h2>
+            <p class="section-subtitle">Below are all functional modules and the Code Inspector displaying source code in an Output Box.</p>
+
+            <div class="dash-grid">
+                <!-- Module 1 Container -->
+                <div class="glass-panel dash-card">
+                    <h3>1. Custom Search Practical</h3>
+                    <div class="split-box">
+                        <div class="input-box-panel">
+                            <span class="output-label">Input Action</span>
+                            <button onclick="per()" class="btn-custom-h2">search</button>
+                        </div>
+                        <div class="output-box-panel">
+                            <span class="output-label">Output Box</span>
+                            <div id="out1" class="output-content">Waiting for click...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 Container -->
+                <div class="glass-panel dash-card">
+                    <h3>2. Interactive Greeting Practical</h3>
+                    <div class="split-box">
+                        <div class="input-box-panel">
+                            <span class="output-label">Input Action</span>
+                            <button class="btn btn-secondary btn-sm" onclick="getName()">CLICK HERE TO ENTER NAME</button>
+                        </div>
+                        <div class="output-box-panel">
+                            <span class="output-label">Output Box</span>
+                            <div id="res2" class="output-content">Waiting for input...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 Container -->
+                <div class="glass-panel dash-card">
+                    <h3>3. String Length Practical</h3>
+                    <div class="split-box">
+                        <div class="input-box-panel">
+                            <span class="output-label">Input Action</span>
+                            <button class="btn btn-secondary btn-sm" onclick="area3()">Run</button>
+                        </div>
+                        <div class="output-box-panel">
+                            <span class="output-label">Output Box</span>
+                            <div id="out3" class="output-content">Waiting for string...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4 Container -->
+                <div class="glass-panel dash-card">
+                    <h3>4. Number Classifier Practical</h3>
+                    <div class="split-box">
+                        <div class="input-box-panel">
+                            <span class="output-label">Input Container</span>
+                            <input type="number" id="num4" class="form-input" placeholder="Enter number">
+                            <button class="btn btn-secondary btn-sm" onclick="area4()">Run</button>
+                        </div>
+                        <div class="output-box-panel">
+                            <span class="output-label">Output Box</span>
+                            <div id="res" class="output-content">Waiting for evaluation...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5 Container -->
+                <div class="glass-panel dash-card">
+                    <h3>5. Arithmetic Practical</h3>
+                    <div class="split-box">
+                        <div class="input-box-panel">
+                            <span class="output-label">Input Container</span>
+                            <input type="number" id="n1" class="form-input" placeholder="First Number">
+                            <input type="number" id="n2" class="form-input" placeholder="Second Number">
+                            <button class="btn btn-secondary btn-sm" onclick="calc()">Calculate</button>
+                        </div>
+                        <div class="output-box-panel">
+                            <span class="output-label">Output Box</span>
+                            <div id="res5" class="output-content">Waiting for calculation...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6 Container -->
+                <div class="glass-panel dash-card">
+                    <h3>6. String Comparison Practical</h3>
+                    <div class="split-box">
+                        <div class="input-box-panel">
+                            <span class="output-label">Input Container</span>
+                            <input type="text" id="s1" class="form-input" placeholder="First String">
+                            <input type="text" id="s2" class="form-input" placeholder="Second String">
+                            <button class="btn btn-secondary btn-sm" onclick="longer()">Check</button>
+                        </div>
+                        <div class="output-box-panel">
+                            <span class="output-label">Output Box</span>
+                            <div id="res6" class="output-content">Waiting for string comparison...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Inspector Output Box Component -->
+                <div class="code-inspector-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="color: var(--secondary); margin: 0;">💻 Practicals Code Viewer</h3>
+                        <button class="btn btn-primary btn-sm" onclick="renderCodeToOutputBox()">Load Source Code</button>
+                    </div>
+                    <span class="output-label">Source Code Output Box</span>
+                    <pre id="code-output-box" class="code-display-box">Click "Load Source Code" above to load the practical scripts.</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="glass-panel modal-body">
+            <button class="close-modal-btn" onclick="closeLoginModal()">&times;</button>
+            <h3 style="margin-bottom: 0.25rem;">Premium Portal Login</h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.25rem;">Enter authorization credentials to access the workspace.</p>
+
+            <form id="login-form" onsubmit="handleLoginSubmit(event)" autocomplete="off">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="login-username" class="form-input" required placeholder="Enter username" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="login-email" class="form-input" required placeholder="Enter email" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" id="login-phone" class="form-input" required placeholder="Enter mobile number" autocomplete="off">
+                </div>
+
+                <p id="login-error" style="color: var(--error); font-size: 0.85rem; display: none; margin-bottom: 1rem;">
+                    Invalid credentials! Please check your username, email, and mobile number.
+                </p>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Access Premium Dashboard ⭐</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Purchase Modal -->
+    <div class="modal" id="purchase-modal">
+        <div class="glass-panel modal-body">
+            <button class="close-modal-btn" onclick="closeGuestCheckout()">&times;</button>
+            <h3 style="margin-bottom: 0.25rem;">Order Checkout</h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.25rem;">Enter details to proceed with order fulfillment.</p>
+
+            <form id="guest-form" onsubmit="startRazorpayGuestCheckout(event)" autocomplete="off">
+                <div class="form-group" style="background: rgba(255, 255, 255, 0.03); padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div id="checkout-service-name" style="font-weight: 600;">Selected Service</div>
+                        <div id="checkout-user-type" style="font-size: 0.75rem; color: var(--text-secondary);">Direct Purchase</div>
+                    </div>
+                    <div id="checkout-service-price" style="font-size: 1.2rem; font-weight: 700; color: var(--secondary);">₹0</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" id="guest-name" class="form-input" required placeholder="Name" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="guest-email" class="form-input" required placeholder="Email" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" id="guest-phone" class="form-input" required placeholder="Phone" autocomplete="off">
+                </div>
+
+                <button type="submit" class="btn btn-razorpay" style="margin-top: 0.5rem;">Pay via UPI / Card / NetBanking 🔒</button>
+            </form>
+
+            <div id="order-success-msg" style="display: none; text-align: center; padding: 1rem 0;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎉</div>
+                <h3 style="color: var(--success); margin-bottom: 0.5rem;">Payment Successful!</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Transaction ID: <span id="txn-id" style="color: var(--secondary); font-family: var(--font-code);"></span></p>
+                <button class="btn btn-secondary" onclick="closeGuestCheckout()" style="margin-top: 1rem;">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Developer Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Engine -->
+    <script id="main-js-script">
+        // Ambient Cursor Glow Effect
+        const cursorGlow = document.getElementById('cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = `${e.clientX}px`;
+            cursorGlow.style.top = `${e.clientY}px`;
+        });
+
+        // Typewriter Effect
+        const words = ["UI/UX Engineer", "WebGL Practitioner", "Backend Developer"];
+        let wordIndex = 0, charIndex = 0, isDeleting = false;
+        const typewriter = document.getElementById('typewriter');
+
+        function typeEffect() {
+            if(!typewriter) return;
+            const currentWord = words[wordIndex];
+            typewriter.textContent = isDeleting ? currentWord.substring(0, charIndex - 1) : currentWord.substring(0, charIndex + 1);
+            charIndex += isDeleting ? -1 : 1;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 1500);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                setTimeout(typeEffect, 500);
+            } else {
+                setTimeout(typeEffect, isDeleting ? 50 : 100);
+            }
+        }
+        typeEffect();
+
+        // Scroll Animations
+        const reveals = document.querySelectorAll('.reveal');
+        function revealOnScroll() {
+            const windowHeight = window.innerHeight;
+            reveals.forEach(element => {
+                if (element.getBoundingClientRect().top < windowHeight - 100) {
+                    element.classList.add('active');
+                    if (element.id === 'skills') {
+                        document.querySelectorAll('.progress-bar-fill').forEach(fill => fill.style.width = fill.getAttribute('data-progress'));
+                    }
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Theme Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        themeToggleBtn.addEventListener('click', () => {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            if (isLight) {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggleBtn.textContent = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggleBtn.textContent = '☀️';
+            }
+        });
+
+        // Auth Logic
+        const loginModal = document.getElementById('login-modal');
+        const authStatusContainer = document.getElementById('auth-status-container');
+        const publicView = document.getElementById('public-view');
+        const premiumDashboard = document.getElementById('premium-dashboard');
+        const mainNav = document.getElementById('main-nav');
+
+        function openLoginModal() {
+            loginModal.classList.add('active');
+        }
+
+        function closeLoginModal() {
+            loginModal.classList.remove('active');
+            document.getElementById('login-error').style.display = 'none';
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const em = document.getElementById('login-email').value.trim();
+            const p = document.getElementById('login-phone').value.trim();
+
+            if (u.toLowerCase() === "swati" && 
+                em.toLowerCase() === "mparmar0704@gmail.com" && 
+                p === "8320091439") {
+                
+                const user = { name: u, email: em, phone: p, isPremium: true };
+                localStorage.setItem('nexus_premium_user', JSON.stringify(user));
+                
+                document.getElementById('login-error').style.display = 'none';
+                updateAuthUI();
+                closeLoginModal();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('nexus_premium_user');
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const savedUser = localStorage.getItem('nexus_premium_user');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                authStatusContainer.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span class="premium-badge">⭐ ${user.name} (Premium)</span>
+                        <button class="btn btn-secondary btn-sm" onclick="logoutUser()">Logout</button>
+                    </div>
+                `;
+                
+                publicView.style.display = 'none';
+                premiumDashboard.style.display = 'block';
+                mainNav.style.display = 'none';
+            } else {
+                authStatusContainer.innerHTML = `
+                    <button class="btn btn-secondary btn-sm" onclick="openLoginModal()">Premium Login</button>
+                `;
+                publicView.style.display = 'block';
+                premiumDashboard.style.display = 'none';
+                mainNav.style.display = 'flex';
+            }
+        }
+
+        updateAuthUI();
+
+        // Practical Functions
+        function per() {
+            const msg = "hello my name is srujal parmar i am belong from v.v nagar";
+            alert(msg);
+            document.getElementById("out1").innerText = msg;
+        }
+
+        function getName(){
+            let nnnn = prompt("Enter your name:");
+            if(nnnn) {
+                document.getElementById("res2").innerText = "Hello! How are you " + nnnn;
+            }
+        }
+
+        function area3() {
+            let name = prompt("enter your name:");
+            if(name) {
+                const res = "your length is: " + name.length;
+                alert(res);
+                document.getElementById("out3").innerText = res;
+            }
+        }
+
+        function area4() {
+            let p = document.getElementById("num4").value;
+            if (p === "") return;
+            if (p > 0) document.getElementById("res").innerText = "positive";
+            else if (p < 0) document.getElementById("res").innerText = "nagetive";
+            else document.getElementById("res").innerText = "zero";
+        }
+
+        function calc(){
+            let a = parseFloat(document.getElementById("n1").value) || 0;
+            let b = parseFloat(document.getElementById("n2").value) || 0;
+            document.getElementById("res5").innerHTML = 
+            `Add: ${a+b}<br>Sub: ${a-b}<br>Mul: ${a*b}<br>Div: ${b !== 0 ? (a/b) : 'Cannot divide by 0'}`;
+        }
+
+        function longer(){
+            let a = document.getElementById("s1").value;
+            let b = document.getElementById("s2").value;
+            if(a.length > b.length) document.getElementById("res6").innerText = "First string is longer";
+            else if(b.length > a.length) document.getElementById("res6").innerText = "Second string is longer";
+            else document.getElementById("res6").innerText = "Both are equal";
+        }
+
+        // Output Code Content Engine (Displays custom practicals code)
+        function renderCodeToOutputBox() {
+            const practicalsCode = `1. Alert on ONCLICK*
+<button onclick="showAlert()">Click Me</button>
+<script>
+function showAlert() {
+    alert("Onclick event on button");
+}
+<\/script>
+
+*2. Accept name and print "Hello! How are you nnnn"*
+<button onclick="getName()">CLICK HERE TO ENTER NAME</button>
+<p id="result"></p>
+<script>
+function getName() {
+    let nnnn = prompt("Enter your name:");
+    document.getElementById("result").innerText = "Hello! How are you " + nnnn;
+}
+<\/script>
+
+*3. ONLOAD alert + find length of name*
+<body onload="checkLength()">
+<script>
+function checkLength() {
+    let name = prompt("Enter your name");
+    alert("Length of your name is " + name.length);
+}
+<\/script>
+</body>
+
+*Number validations:*
+*4. Check Positive, Negative, Zero*
+<input type="number" id="num">
+<button onclick="checkNum()">Check</button>
+<p id="res4"></p>
+<script>
+function checkNum() {
+    let n = document.getElementById("num").value;
+    if(n > 0) document.getElementById("res4").innerText = "Positive";
+    else if(n < 0) document.getElementById("res4").innerText = "Negative";
+    else document.getElementById("res4").innerText = "Zero";
+}
+<\/script>
+
+*5. Arithmetic operations on 2 numbers*
+<input type="number" id="n1" placeholder="First Number">
+<input type="number" id="n2" placeholder="Second Number">
+<button onclick="calc()">Calculate</button>
+<p id="res5"></p>
+<script>
+function calc() {
+    let a = parseFloat(document.getElementById("n1").value);
+    let b = parseFloat(document.getElementById("n2").value);
+    document.getElementById("res5").innerHTML = 
+    \`Add: \${a+b}<br>Sub: \${a-b}<br>Mul: \${a*b}<br>Div: \${a/b}\`;
+}
+<\/script>
+
+*String validations:*
+*6. Find which string is longer*
+<input type="text" id="s1" placeholder="First String">
+<input type="text" id="s2" placeholder="Second String">
+<button onclick="checkString()">Check</button>
+<p id="res6"></p>
+<script>
+function checkString() {
+    let a = document.getElementById("s1").value;
+    let b = document.getElementById("s2").value;
+    if(a.length > b.length) document.getElementById("res6").innerText = "First string is longer";
+    else if(b.length > a.length) document.getElementById("res6").innerText = "Second string is longer";
+    else document.getElementById("res6").innerText = "Both are equal";
+}
+<\/script>
+
+*7. Check Vowel or Consonant*
+<input type="text" id="char" maxlength="1">
+<button onclick="checkVowel()">Check</button>
+<p id="res7"></p>
+<script>
+function checkVowel() {
+    let ch = document.getElementById("char").value.toLowerCase();
+    let vowels = ['a','e','i','o','u'];
+    if(vowels.includes(ch)) document.getElementById("res7").innerText = "Vowel";
+    else document.getElementById("res7").innerText = "Consonant";
+}
+<\/script>
+
+*Forms validations:*
+*8. Radio button group*
+<input type="radio" name="course" value="BCA"> BCA
+<input type="radio" name="course" value="BBA"> BBA
+<input type="radio" name="course" value="BCom"> BCom
+<button onclick="showRadio()">Submit</button>
+<p id="res8"></p>
+<script>
+function showRadio() {
+    let selected = document.querySelector('input[name="course"]:checked').value;
+    document.getElementById("res8").innerText = "You selected: " + selected;
+}
+<\/script>
+
+*9. Checkbox control*
+<input type="checkbox" id="html" value="HTML"> HTML <br>
+<input type="checkbox" id="css" value="CSS"> CSS <br>
+<input type="checkbox" id="js" value="JavaScript"> JavaScript <br>
+<button onclick="showCheck()">Submit</button>
+<p id="res9"></p>
+<script>
+function showCheck() {
+    let msg = "You selected: ";
+    if(document.getElementById("html").checked) msg += "HTML ";
+    if(document.getElementById("css").checked) msg += "CSS ";
+    if(document.getElementById("js").checked) msg += "JavaScript ";
+    document.getElementById("res9").innerText = msg;
+}
+<\/script>
+
+*10. Button label change on click*
+<button id="btn10" onclick="changeLabel()">Click Me</button>
+<script>
+function changeLabel() {
+    document.getElementById("btn10").innerText = "Label Changed!";
+}
+<\/script>`;
+
+            const outputBox = document.getElementById('code-output-box');
+            outputBox.textContent = practicalsCode;
+        }
+
+        // Payment Gateway Logic
+        let selectedService = { title: '', amount: 0 };
+        const purchaseModal = document.getElementById('purchase-modal');
+        const checkoutServiceName = document.getElementById('checkout-service-name');
+        const checkoutServicePrice = document.getElementById('checkout-service-price');
+        const checkoutUserType = document.getElementById('checkout-user-type');
+        const guestForm = document.getElementById('guest-form');
+        const orderSuccessMsg = document.getElementById('order-success-msg');
+
+        function openGuestCheckout(serviceTitle, price) {
+            selectedService = { title: serviceTitle, amount: price };
+            checkoutServiceName.textContent = serviceTitle;
+            checkoutServicePrice.textContent = `₹${price.toLocaleString('en-IN')}`;
+            
+            guestForm.reset();
+            
+            const savedUser = localStorage.getItem('nexus_premium_user');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                document.getElementById('guest-name').value = user.name;
+                document.getElementById('guest-email').value = user.email;
+                document.getElementById('guest-phone').value = user.phone;
+                checkoutUserType.textContent = "⭐ Premium Member Express Checkout";
+            } else {
+                checkoutUserType.textContent = "Direct Purchase";
+            }
+
+            guestForm.style.display = 'block';
+            orderSuccessMsg.style.display = 'none';
+            purchaseModal.classList.add('active');
+        }
+
+        function closeGuestCheckout() {
+            purchaseModal.classList.remove('active');
+        }
+
+        function startRazorpayGuestCheckout(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('guest-name').value;
+            const email = document.getElementById('guest-email').value;
+            const phone = document.getElementById('guest-phone').value;
+
+            const options = {
+                "key": "rzp_test_TIbAlCbqenOOZP",
+                "amount": selectedService.amount * 100,
+                "currency": "INR",
+                "name": "Nexus Engineering",
+                "description": `Purchase: ${selectedService.title}`,
+                "handler": function (response) {
+                    guestForm.style.display = 'none';
+                    document.getElementById('txn-id').textContent = response.razorpay_payment_id;
+                    orderSuccessMsg.style.display = 'block';
+                },
+                "prefill": {
+                    "name": name,
+                    "email": email,
+                    "contact": phone
+                },
+                "theme": {
+                    "color": "#4F46E5"
+                }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const msg = document.getElementById('form-msg');
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+                event.target.reset();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
